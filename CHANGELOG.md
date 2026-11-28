@@ -1,10 +1,10 @@
 # Changelog
 
-Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-benchmark-reproducibility`.
+Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-goal-navigation-mk1`.
 
 ## Unreleased
 
-## v1.1-benchmark-reproducibility: Benchmark and Reproducibility
+## v1.1-goal-navigation-mk1: Multi-Robot Goal Navigation Simulation, Mark 1
 Adds a pre-registered benchmark of PPO against other controllers, designed crossing layouts, demos for every controller, and
 everything needed to reproduce the published numbers on another machine. The navigation policy (`weights/final_policy.npz`)
 and the safety layer are unchanged from v1.0, so all v1.0 results still hold.
