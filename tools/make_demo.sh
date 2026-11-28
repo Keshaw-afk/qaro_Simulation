@@ -7,6 +7,7 @@
 # Another controller: SNR_SPEC=SPEC (as in benchmark/evaluate_all.py, e.g. npz:runs/benchmark/dqn/final_s2/best.npz or rule)
 # and SNR_NAME=NAME; videos then go to runs/demo/NAME/ (default: PPO, weights/final_policy.npz, runs/demo/).
 # SNR_CAPTION sets the overlay text after "4 robots, " (default "one shared RL policy").
+# Robots use the TortoiseBot look (SNR_LOOK=tortoisebot, tools/robot_sdf.py); SNR_LOOK=simple shows the v1.1 cylinders.
 # On a distrobox host without ROS it re-runs itself inside the container (SNR_CONTAINER, default "ubuntu").
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,10 +18,11 @@ if [ ! -f /opt/ros/jazzy/setup.bash ]; then
         echo "See docs/SETUP.md section 0 (Ubuntu 24.04 native, distrobox, WSL2 or a VM)." >&2
         exit 1
     fi
-    exec distrobox enter "${SNR_CONTAINER:-ubuntu}" -- bash -c "cd '$PWD' && SNR_SPEC='${SNR_SPEC:-}' SNR_NAME='${SNR_NAME:-}' SNR_CAPTION='${SNR_CAPTION:-}' bash tools/make_demo.sh $SEED $SIDE $LIVE"
+    exec distrobox enter "${SNR_CONTAINER:-ubuntu}" -- bash -c "cd '$PWD' && SNR_SPEC='${SNR_SPEC:-}' SNR_NAME='${SNR_NAME:-}' SNR_CAPTION='${SNR_CAPTION:-}' SNR_LOOK='${SNR_LOOK:-}' bash tools/make_demo.sh $SEED $SIDE $LIVE"
 fi
 set +u; source /opt/ros/jazzy/setup.bash; set -u
 export GZ_PARTITION=${GZ_PARTITION:-snr_demo}
+export SNR_LOOK=${SNR_LOOK:-tortoisebot}  # demos show the realistic robot (evaluations default to the v1.1 look)
 SPEC=${SNR_SPEC:-}; D=runs/demo${SNR_NAME:+/$SNR_NAME}
 PY=python3; [ -x .venv/bin/python ] && PY="$PWD/.venv/bin/python"
 run() {  # OUT_DIR [extra env]: one layout with PPO (rl/eval_gazebo.py) or with SPEC (benchmark/demo_bench.py)

@@ -23,7 +23,7 @@ check when you change something.
 | `tools/designed_layouts.py` | Hand-designed crossing layouts 9001-9005 (`get_layout(seed)` in `layout.py` returns them); checks them and draws their maps. See `DESIGNED_LAYOUTS.md`. | scipy, OpenCV for maps |
 | `tools/make_comparison_videos.sh`, `tools/edit_comparison_video.py` | One edited video per controller (PPO, DQN, rule) on the same arenas: records with `make_demo.sh` in parallel partitions, then joins clips with title cards, shortened idle stretches and labelled fast-forward. | ROS sourced (or distrobox), OpenCV, ffmpeg |
 | `tools/make_demo.sh`, `tools/demo_layouts.py` | One-command demo (video, optional live view) and the ranked list of layouts that make good demos. | ROS sourced |
-| `tools/robot_sdf.py`, `tools/gen_world.py` | Generate the robot and the world SDF files (`world_sdf(..., demo_cam="se")` adds the visual-only demo camera, floor and goal discs). | |
+| `tools/robot_sdf.py`, `tools/gen_world.py` | Generate the robot and the world SDF files (`world_sdf(..., demo_cam="se")` adds the visual-only demo camera, floor and goal discs). Two looks (`SNR_LOOK`): `simple` (default, v1.1 robot, used by every evaluation) and `tortoisebot` (`_body_visuals` / `_wheel_visuals`, used by demos and the app). Lidar and overhead camera both see visuals: keep new visuals out of `VISUAL_KEEP_OUT`, never change the `simple` look, and run `tests/test_robot_visuals.py` + `tools/check_robot_visuals.py` after changing them. | |
 | `tools/gzsim.py` | Lockstep Gazebo control and sensor reads over gz-transport. | ROS sourced |
 | `tools/vision.py` | AprilTag detection and image -> world coordinates. | OpenCV |
 | `tools/killsim.sh` | Stop all `gz sim` processes safely (see pitfalls). | |

@@ -250,6 +250,7 @@ class App(ttk.Frame):
         """Build the shell command and environment for the chosen settings."""
         weights = str(self.models[self.model.get()])
         env = dict(os.environ, SNR_FIRST=str(first), SNR_SHIELD="1" if self.shield.get() else "0", SNR_OUT_DIR=str(OUT_DIR), GZ_PARTITION=PARTITION)
+        env.setdefault("SNR_LOOK", "tortoisebot")  # realistic robots in the app; same physics and lidar (tools/robot_sdf.py)
         if self.mode.get() == "2d":
             return f'"{PY_VENV}" rl/eval2d.py "{weights}" {count} {1 if self.shield.get() else 0}', env
         if self.arena.get() == "big":

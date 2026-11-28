@@ -72,7 +72,7 @@ separate `GZ_PARTITION`s) -> `runs/demo/compare/final/{ppo,dqn,rule}_arenas.mp4`
 runs, so per-robot results can differ from the committed README by a robot or two.
 
 ## What success looks like
-- `make test` ends with `shield tests passed` (and `PARITY OK (observations + action table)` if `.venv` exists).
+- `make test` ends with `robot visual tests passed` (and `PARITY OK (observations + action table)` if `.venv` exists).
 - A Gazebo evaluation prints one line per layout, e.g. `seed   4: ['success', 'success', 'success', 'success']  (165 policy steps, 93s elapsed)`
   (one entry per robot r1-r4: `success`, `collision` or `timeout`), then `GAZEBO RESULT over N layouts x 4 robots: success 0.9..., collision ..., timeout ..., mean time-to-goal ...s, all-four-success ...`.
   With `weights/final_policy.npz` expect roughly 90% success, about 5% collisions and few timeouts on standard-arena layouts (20 layouts gave 91.2%; individual layouts vary a lot, so judge on 20+).
@@ -91,7 +91,7 @@ runs, so per-robot results can differ from the committed README by a robot or tw
 8. Gazebo runs are slow (about 1 minute per layout, 2-3 minutes in the big arena): run long jobs in the background and poll sparingly.
 
 ## Definition of done for a change
-1. `make test` passes (layout, safety layer; plus observation parity if `.venv` exists).
+1. `make test` passes (layout, safety layer, robot visuals; plus observation parity if `.venv` exists).
 2. If behaviour of the policy path changed: 2D evaluation on 100 layouts before/after, and a Gazebo run of at least a few layouts.
 3. Docs updated (`docs/DOCUMENTATION.md` for behaviour, `docs/CODE_GUIDE.md` for structure, `CHANGELOG.md`), docstrings kept current.
 4. Small commits, imperative message. Do not push, force-push or rewrite history unless the owner asks.
