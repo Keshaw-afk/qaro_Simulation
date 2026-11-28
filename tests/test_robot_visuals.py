@@ -36,7 +36,9 @@ def generate(look="tortoisebot"):
 
 
 def generate_full(look="simple"):
-    return "".join(R.robot_sdf(n, c, x, y, yaw, tag_id=t, look=look) for n, c, x, y, yaw, t in POSES)
+    """Full SDF; the repo path (tag textures are file:// URIs) becomes {ROOT} so the reference works in any clone."""
+    return "".join(R.robot_sdf(n, c, x, y, yaw, tag_id=t, look=look) for n, c, x, y, yaw, t in POSES).replace(
+        str(ROOT), "{ROOT}")
 
 
 if "--write-reference" in sys.argv:
