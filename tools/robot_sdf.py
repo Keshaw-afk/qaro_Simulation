@@ -1,5 +1,15 @@
-"""SDF for one TortoiseBot-style differential-drive robot. All dimensions come from config/robot.yaml."""
+"""SDF for one TortoiseBot-style differential-drive robot. All dimensions come from config/robot.yaml.
+
+Two looks with identical physics and sensors (choose with SNR_LOOK or the `look` argument):
+  simple       (default) the v1.1 robot: one coloured cylinder chassis. Evaluation, benchmark and reproduction use it, so
+               published numbers reproduce exactly; its SDF is byte-identical to v1.1 (tests/test_robot_visuals.py).
+  tortoisebot  stacked plates, standoffs, Pi, camera, motors, caster, spoked rims, modelled on the RigBetel Labs
+               TortoiseBot. Used for live watching, demos, comparison videos and the desktop app. The lidar sees exactly
+               the same as with `simple`, but the overhead tag camera's robot detections shift slightly (<1 mm, up to
+               about 1 deg), so runs can differ by a step from the published ones (tools/check_robot_visuals.py).
+"""
 import math
+import os
 import pathlib
 
 import yaml
@@ -23,6 +33,8 @@ def _cyl_inertia(m, r, h):  # about the cylinder axis / transverse
 
 
 TAG_BOARD, TAG_Z = 0.12, 0.195  # tag board sits above the lidar scan plane (0.17 m), so it never blocks the scan
+LOOKS = ("simple", "tortoisebot")
+LOOK = os.environ.get("SNR_LOOK", "simple")  # default look; see the module docstring
 
 # ---- Appearance (visual only) -------------------------------------------------------------------------------------
 # Modelled on the RigBetel Labs TortoiseBot (photos in my_gifts/physical_robot_photos and RigBetel's product render):
@@ -30,9 +42,10 @@ TAG_BOARD, TAG_Z = 0.12, 0.195  # tag board sits above the lidar scan plane (0.1
 # under the bottom plate, battery, rear ball caster, tyres on spoked rims. Built from our own primitives (RigBetel's
 # meshes carry no licence, so none are copied); their published dimensions only served as a reference.
 # The spec wants the chassis in the robot's colour and wheels + lidar black, so the plates take the robot colour.
-# gpu_lidar ray-casts against VISUALS: nothing new may enter the band around the scan plane (lidar_z = 0.17 m) or rise
-# above the tag board, otherwise other robots' scans or the overhead tag camera would change. tests/test_robot_visuals.py
-# checks this, and that every collision/inertial/sensor/plugin element is unchanged.
+# Two sensors see VISUALS: gpu_lidar ray-casts against them, and the overhead tag camera renders them. Nothing new may
+# enter the band around the scan plane (lidar_z = 0.17 m) or rise above the tag board: tests/test_robot_visuals.py checks
+# that and that every collision/inertial/sensor/plugin element is unchanged; tools/check_robot_visuals.py checks in
+# Gazebo that the lidar scans are identical. The camera's robot detections do shift slightly, hence the `simple` default.
 VISUAL_KEEP_OUT = (0.155, 0.200)  # z band reserved for the original lidar_body cylinder and the tag board
 PLATE_HALF, PLATE_CORNER, PLATE_T = 0.080, 0.035, 0.003  # rounded-square plates inside the 0.095 m collision cylinder
 PLATE_Z = (0.045, 0.098, 0.147)  # bottom / middle / top plate (bottom face); top plate ends at 0.150 = old chassis top
@@ -134,7 +147,9 @@ def _wheel_visuals(c):
     return "\n      ".join(v)
 
 
-def robot_sdf(name, color, x, y, yaw, tag_id=None):
+def robot_sdf(name, color, x, y, yaw, tag_id=None, look=None):
+    look = look or LOOK
+    assert look in LOOKS, f"SNR_LOOK must be one of {LOOKS}, not {look!r}"
     c = CFG
     ch = c["chassis_z_top"] - c["chassis_z_bottom"]
     chz = c["chassis_z_bottom"] + ch / 2
@@ -145,6 +160,13 @@ def robot_sdf(name, color, x, y, yaw, tag_id=None):
     col = _rgba(COLORS[color])
     black = "0.02 0.02 0.02 1"
     lz = c["lidar_z"]
+    if look == "simple":  # v1.1 visuals, character for character
+        body = f"""<visual name="chassis"><pose>0 0 {chz} 0 0 0</pose>
+        <geometry><cylinder><radius>{c['chassis_radius']}</radius><length>{ch}</length></cylinder></geometry>
+        <material><ambient>{col}</ambient><diffuse>{col}</diffuse></material></visual>"""
+        wheel_extra = ""
+    else:
+        body, wheel_extra = _body_visuals(c, col), "\n      " + _wheel_visuals(c)
 
     def wheel(side, ysign):
         return f"""
@@ -152,8 +174,7 @@ def robot_sdf(name, color, x, y, yaw, tag_id=None):
       <pose relative_to="base_link">0 {ysign * hs} {wr} -1.5707963 0 0</pose>
       <inertial><mass>{wm}</mass><inertia><ixx>{wixx}</ixx><iyy>{wixx}</iyy><izz>{wizz}</izz></inertia></inertial>
       <visual name="v"><geometry><cylinder><radius>{wr}</radius><length>{ww}</length></cylinder></geometry>
-        <material><ambient>{black}</ambient><diffuse>{black}</diffuse></material></visual>
-      {_wheel_visuals(c)}
+        <material><ambient>{black}</ambient><diffuse>{black}</diffuse></material></visual>{wheel_extra}
       <collision name="c"><geometry><cylinder><radius>{wr}</radius><length>{ww}</length></cylinder></geometry>
         <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
     </link>
@@ -168,7 +189,7 @@ def robot_sdf(name, color, x, y, yaw, tag_id=None):
     <link name="base_link">
       <inertial><pose>{c['com_x']} 0 {chz} 0 0 0</pose><mass>{c['base_mass']}</mass>
         <inertia><ixx>{ixx}</ixx><iyy>{ixx}</iyy><izz>{izz}</izz></inertia></inertial>
-      {_body_visuals(c, col)}
+      {body}
       <collision name="chassis_col"><pose>0 0 {chz} 0 0 0</pose>
         <geometry><cylinder><radius>{c['chassis_radius']}</radius><length>{ch}</length></cylinder></geometry></collision>
       <visual name="lidar_body"><pose>{c['lidar_x']} 0 {lz} 0 0 0</pose>

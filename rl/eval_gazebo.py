@@ -12,6 +12,8 @@ Environment variables:
                   with SNR_LIVE=1 the Gazebo window is also aimed from that viewpoint
   SNR_LOG=1       print robot positions and collision signals once per simulated second and save every step to
                   log_seed{k}.csv (rl/run_log.py); read-only, the policy is not affected
+  SNR_LOOK=tortoisebot  realistic TortoiseBot robots (demos, app); default simple = the v1.1 cylinders, which published
+                  results use. Same physics and lidar; the overhead camera's detections differ slightly (tools/robot_sdf.py)
   SNR_FIRST=k     first layout seed
   SNR_OUT_DIR     folder for videos and gazebo_results.json (default runs/)
   GZ_PARTITION    standard Gazebo variable: runs with different values cannot see each other (so several runs can coexist)

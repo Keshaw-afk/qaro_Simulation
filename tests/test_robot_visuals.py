@@ -1,13 +1,16 @@
-"""Robot appearance is visual-only (stdlib + yaml). Run: python3 tests/test_robot_visuals.py
+"""Robot looks (tools/robot_sdf.py). Run: python3 tests/test_robot_visuals.py
 
-1. With every <visual> removed, the generated robot SDF must equal tests/data/robot_nonvisual_reference.sdf, which was
-   produced by the v1.1 generator (plain cylinder robot). So inertia, collisions, sensors and plugins are unchanged.
-2. gpu_lidar ray-casts against visuals: apart from the original lidar_body cylinder and the tag board, no visual may
-   reach into robot_sdf.VISUAL_KEEP_OUT (the band around the 0.17 m scan plane) or above the tag board. The lidar_body
-   and tag visuals must be byte-identical to the reference generator's.
-Regenerate the reference only for a deliberate physics change: python3 tests/test_robot_visuals.py --write-reference
+1. The default `simple` look is the v1.1 robot exactly: its full SDF equals tests/data/robot_v1.1_simple.sdf, written by
+   the v1.1 generator. So evaluation and reproduction runs are unchanged.
+2. For the `tortoisebot` look, with every <visual> removed the SDF equals tests/data/robot_nonvisual_reference.sdf (also
+   from v1.1): inertia, collisions, sensors and plugins are unchanged.
+3. gpu_lidar ray-casts against visuals: in the `tortoisebot` look, apart from the original lidar_body cylinder and the tag
+   board, no visual may reach into robot_sdf.VISUAL_KEEP_OUT (band around the 0.17 m scan plane) or above the tag board.
+   (The overhead camera also sees visuals; its small effect is measured by tools/check_robot_visuals.py in Gazebo.)
+Regenerate the references only for a deliberate physics change: python3 tests/test_robot_visuals.py --write-reference
 """
 import math
+import os
 import pathlib
 import re
 import sys
@@ -18,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import robot_sdf as R
 
 REF = ROOT / "tests" / "data" / "robot_nonvisual_reference.sdf"
+REF_SIMPLE = ROOT / "tests" / "data" / "robot_v1.1_simple.sdf"
 POSES = [("r1", "red", 0.5, -0.3, 0.7, 0), ("r3", "blue", -1.0, 0.4, -2.1, 2), ("r9", "yellow", 0.0, 0.0, 0.0, None)]
 
 
@@ -27,17 +31,24 @@ def strip_visuals(sdf):
     return "\n".join(line.strip() for line in s.splitlines() if line.strip())
 
 
-def generate():
-    return "\n".join(strip_visuals(R.robot_sdf(n, c, x, y, yaw, tag_id=t)) for n, c, x, y, yaw, t in POSES)
+def generate(look="tortoisebot"):
+    return "\n".join(strip_visuals(R.robot_sdf(n, c, x, y, yaw, tag_id=t, look=look)) for n, c, x, y, yaw, t in POSES)
+
+
+def generate_full(look="simple"):
+    return "".join(R.robot_sdf(n, c, x, y, yaw, tag_id=t, look=look) for n, c, x, y, yaw, t in POSES)
 
 
 if "--write-reference" in sys.argv:
     REF.parent.mkdir(exist_ok=True)
     REF.write_text(generate() + "\n")
-    print("wrote", REF)
+    REF_SIMPLE.write_text(generate_full())
+    print("wrote", REF, REF_SIMPLE)
     sys.exit(0)
 
-assert generate() + "\n" == REF.read_text(), "non-visual robot SDF changed (physics/sensors/plugins must stay identical)"
+assert R.LOOK == "simple" or "SNR_LOOK" in os.environ, "default look must be simple"
+assert generate_full("simple") == REF_SIMPLE.read_text(), "the default (simple) robot is no longer the v1.1 robot"
+assert generate("tortoisebot") + "\n" == REF.read_text(), "non-visual robot SDF changed (physics/sensors/plugins must stay identical)"
 
 
 def z_extent(vis):
@@ -60,9 +71,8 @@ def z_extent(vis):
 
 
 lo, hi = R.VISUAL_KEEP_OUT
-old_src = None
 for n, c, x, y, yaw, t in POSES:
-    model = ET.fromstring(R.robot_sdf(n, c, x, y, yaw, tag_id=t))
+    model = ET.fromstring(R.robot_sdf(n, c, x, y, yaw, tag_id=t, look="tortoisebot"))
     base = model.find("link[@name='base_link']")
     for vis in base.findall("visual"):
         name = vis.get("name")
@@ -85,5 +95,6 @@ for n, c, x, y, yaw, t in POSES:
 
 ref_lidar = ('<geometry><cylinder><radius>{r}</radius><length>{h}</length></cylinder></geometry>'
              .format(r=R.CFG["lidar_radius"], h=R.CFG["lidar_height"]))
-assert ref_lidar in re.sub(r">\s+<", "><", R.robot_sdf("r1", "red", 0, 0, 0)), "lidar_body geometry changed"
-print("robot visual tests passed (physics unchanged, nothing new near the scan plane or above the tag board)")
+assert ref_lidar in re.sub(r">\s+<", "><", R.robot_sdf("r1", "red", 0, 0, 0, look="tortoisebot")), "lidar_body changed"
+print("robot visual tests passed (default robot = v1.1 exactly; tortoisebot look: physics unchanged, nothing new near the"
+      " scan plane or above the tag board)")
