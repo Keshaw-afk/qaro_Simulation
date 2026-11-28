@@ -6,6 +6,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-scipy python3-yaml
+      - run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-scipy python3-yaml python3-opencv
       - run: python3 tests/test_layout.py
       - run: python3 tests/test_shield.py
+      - run: python3 tests/test_robot_visuals.py

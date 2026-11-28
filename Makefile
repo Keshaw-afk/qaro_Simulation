@@ -17,6 +17,7 @@ check-env:       ## verify system dependencies
 test:            ## fast tests, no simulator (parity test only if .venv exists)
 	python3 tests/test_layout.py
 	python3 tests/test_shield.py
+	python3 tests/test_robot_visuals.py
 	@if [ -x $(VENV_PY) ]; then $(VENV_PY) tests/test_obs_parity.py; else echo "skipping parity test: no .venv (see docs/SETUP.md)"; fi
 
 gui:             ## desktop app

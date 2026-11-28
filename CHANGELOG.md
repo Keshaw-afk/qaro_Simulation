@@ -3,6 +3,10 @@
 Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-goal-navigation-mk1`.
 
 ## Unreleased
+- Robots look like the RigBetel Labs TortoiseBot: stacked plates in the robot's colour, brass standoffs, Pi and camera
+  module, gear motors, battery, ball caster, spoked rims (`tools/robot_sdf.py`, own primitives, no meshes copied). Visual only:
+  `tests/test_robot_visuals.py` (in `make test` and CI) checks physics/sensors are unchanged and nothing new is drawn near
+  the scan plane; `tools/check_robot_visuals.py` shows all lidar scans identical to v1.1 in Gazebo.
 
 ## v1.1-goal-navigation-mk1: Multi-Robot Goal Navigation Simulation, Mark 1
 Adds a pre-registered benchmark of PPO against other controllers, designed crossing layouts, demos for every controller, and
