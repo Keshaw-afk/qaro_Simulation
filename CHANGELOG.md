@@ -3,6 +3,8 @@
 Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`.
 
 ## Unreleased
+- Workflow: every change now reaches `main` through a pull request (`CONTRIBUTING.md` step 7, `AGENTS.md`); the merged
+  `benchmark-policies` branch is deleted, the benchmark stays frozen as tag `benchmark-v1`.
 - Portability for other people's machines and agents: `docs/SETUP.md` section 0 (route per OS: Ubuntu, other Linux via
   distrobox, Windows via WSL2, macOS via a VM; the 2D half needs only Python), `AGENTS.md` "what can I run on this machine";
   `make_demo.sh` and `make_comparison_videos.sh` fail with a clear message when neither ROS nor distrobox is present.

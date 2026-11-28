@@ -1,6 +1,6 @@
 # Benchmark results: PPO vs Q-learning (tabular, DQN) vs deterministic controllers
 
-Branch `benchmark-policies`, 2026-11-10. Protocol (written before any result): `PROTOCOL.md`, with 4 amendments.
+Branch `benchmark-policies` (merged into `main`, since deleted; frozen as tag `benchmark-v1`), 2026-11-10. Protocol (written before any result): `PROTOCOL.md`, with 4 amendments.
 Day-by-day record, bugs and decisions: `LOGBOOK.md`. Every number below is regenerated from raw per-robot files by
 `make_results.py` (output `results/summary.json`); illustrated PDF: `REPORT.pdf`; raw files are in `results/raw/` and `results/gazebo__*.json`.
 
