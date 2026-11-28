@@ -3,6 +3,9 @@
 Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-goal-navigation-mk1`.
 
 ## Unreleased
+- Moved into `swarm_navigation/` when the repository became a home for several projects (root `README.md` lists them).
+  Run commands from this folder; repository-wide rules are in `../AGENTS.md` and `../CONTRIBUTING.md`; new release tags
+  start with `swarm-`. No code behaviour changed.
 - Robot look `SNR_LOOK=tortoisebot` (`tools/robot_sdf.py`), modelled on the RigBetel Labs TortoiseBot: plates in the robot's
   colour, brass standoffs, Pi and camera module, gear motors, battery, ball caster, spoked rims (own primitives, no meshes
   copied). Used by `make_demo.sh` (watch, demos, comparison videos) and the desktop app. Evaluations keep the default

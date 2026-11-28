@@ -5,7 +5,7 @@ close-packed four-robot scenes twice, once with the current tools/robot_sdf.py i
 the generator from a reference git revision (default: the v1.1 release tag, plain cylinder robots), and requires every
 robot's 360-beam scan to be identical. The overhead tag camera also renders visuals: its robot detections are compared
 and the largest position/heading shift is reported (known to be small but non-zero, which is why evaluations default to
-the `simple` look). Headless, own GZ_PARTITION. Run from the repo root with ROS/Gazebo available:
+the `simple` look). Headless, own GZ_PARTITION. Run from swarm_navigation/ with ROS/Gazebo available:
     python3 tools/check_robot_visuals.py [REF_REVISION]
 """
 import importlib.util
@@ -35,8 +35,13 @@ SCENES = [
 
 def reference_robot_sdf():
     """robot_sdf() from the reference revision, loaded as a module that resolves its config like the original."""
-    src = subprocess.run(["git", "show", f"{REF}:tools/robot_sdf.py"], cwd=ROOT, capture_output=True, text=True,
-                         check=True).stdout
+    def show(path):
+        return subprocess.run(["git", "show", f"{REF}:{path}"], cwd=ROOT, capture_output=True, text=True)
+    r = show("./tools/robot_sdf.py")  # relative to this project folder (layout since the multi-project split)
+    if r.returncode:
+        r = show("tools/robot_sdf.py")  # revisions before the split (e.g. the v1.1 tag) had the project at the repo root
+    r.check_returncode()
+    src = r.stdout
     path = ROOT / "tools" / "_robot_sdf_reference.py"  # must live in tools/ so its config path and imports resolve
     path.write_text(src)
     try:

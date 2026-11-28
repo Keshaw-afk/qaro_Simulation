@@ -25,7 +25,7 @@ deliberately hard and unlike the training layouts.
 
 ## Remake them
 ```
-bash tools/make_comparison_videos.sh            # from the repository root; about 10 minutes; -> runs/demo/compare/final/
+bash tools/make_comparison_videos.sh            # from swarm_navigation/; about 10 minutes; -> runs/demo/compare/final/
 ```
 Needs the Gazebo half of the setup (`docs/SETUP.md` section 0) and ffmpeg. Gazebo runs vary a little between runs, so
 per-robot results can differ from the table above by a robot or two. The `.mp4` files are not in git (`.gitignore`).

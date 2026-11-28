@@ -155,11 +155,14 @@ Notes: `SNR_FIRST=k` with `N = k+1` runs only layout k. Run only one simulator a
 - Policy inputs rely on the overhead camera for goals and other robots; if a tag is not detected in a frame, deployment would need a fallback (not implemented).
 - Real-robot transfer was not attempted.
 
-## 10. Layout of the repository
+## 10. Layout of the project folder (`swarm_navigation/` in the `qaro_Simulation` repository)
 ```
 config/robot.yaml     robot parameters      tools/    Gazebo world/robot generators, sim wrapper, vision, helper checks
-rl/                   env, training, deploy, expert, DAgger, safety layer, Gazebo evaluator
-tests/                layout and observation-parity tests      weights/  final policy      docs/  this file, training curve
-worlds/               tag images and an early single-robot world
-AGENTS.md CLAUDE.md CONTRIBUTING.md CHANGELOG.md Makefile requirements.txt   repository-level guides and helpers; swarm_gui.py = desktop app
+rl/                   env, training, deploy, expert, DAgger, safety layer, Gazebo evaluator, layout pools
+benchmark/            controller benchmark (protocol, logbook, results, report)    runs/  outputs (mostly git-ignored)
+tests/                fast tests      weights/  final policy      docs/  this file, guides, recorded results
+worlds/               tag images and an early single-robot world      instructor_artifacts/  teaching material
+AGENTS.md CHANGELOG.md Makefile requirements.txt .gitignore   project guides and helpers; swarm_gui.py = desktop app
 ```
+Repository-level files (`README.md` with the project list, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `LICENSE`, CI in `.github/`)
+are one level up.
