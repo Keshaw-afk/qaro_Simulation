@@ -53,7 +53,7 @@ If `.venv` does not exist, only the second group is unavailable; do not install 
 | Train | `.venv/bin/python rl/train.py RUN 8e6` (about 2 h on the development machine; writes `runs/RUN/`) |
 Argument conventions: `eval_gazebo.py WEIGHTS N_END [N_VIDEO_END]` runs layouts `SNR_FIRST .. N_END-1`. Full variable list in its docstring.
 
-## Benchmark and stress tests (branch `benchmark-policies`)
+## Benchmark and stress tests (`benchmark/`, tag `benchmark-v1`)
 PPO against DQN, a rule controller, tabular Q, DWA and go-to-goal: write-up `benchmark/RESULTS.md` (its **Reproduce** section has three
 levels: recompute tables from committed raw files in a minute; re-evaluate the committed models; retrain, hours, DQN on a GPU), protocol
 `benchmark/PROTOCOL.md`, logbook `benchmark/LOGBOOK.md`, PDF `benchmark/REPORT.pdf`. Hand-designed crossing layouts 9001-9005:
@@ -95,6 +95,7 @@ runs, so per-robot results can differ from the committed README by a robot or tw
 2. If behaviour of the policy path changed: 2D evaluation on 100 layouts before/after, and a Gazebo run of at least a few layouts.
 3. Docs updated (`docs/DOCUMENTATION.md` for behaviour, `docs/CODE_GUIDE.md` for structure, `CHANGELOG.md`), docstrings kept current.
 4. Small commits, imperative message. Do not push, force-push or rewrite history unless the owner asks.
+5. Every change reaches `main` through a pull request from its own branch (see `CONTRIBUTING.md`, step 7); never push to `main` directly.
 
 ## Where things are
 `swarm_gui.py` desktop app | `rl/` env, training, deployment, safety layer, evaluators | `tools/` world/robot generators, Gazebo wrapper, vision, checks |
