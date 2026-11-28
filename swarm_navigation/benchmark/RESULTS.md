@@ -156,7 +156,7 @@ their training logs (`runs/benchmark/{dqn,tabq}/*/best.npz`, `log.csv`, force-ad
 rule controller's tuning (`runs/benchmark/rule_tuning.json`, `results/rule_best_params.json`) and both layout pools.
 **Never delete or rebuild `rl/pool_train.npz`:** it was built with an older layout generator (LOGBOOK.md); a rebuilt
 pool differs on 385 of 2000 layouts, which silently changes the validation layouts and any retraining.
-Run from the repository root unless a line says `cd benchmark`. Environments as in `AGENTS.md` (`.venv` for 2D and
+Run from the project folder (`swarm_navigation/`) unless a line says `cd benchmark`. Environments as in `AGENTS.md` (`.venv` for 2D and
 training, system `python3` with ROS sourced for Gazebo).
 
 **Level 1: recompute every table and the PDF from the committed raw files (about 1 minute)**

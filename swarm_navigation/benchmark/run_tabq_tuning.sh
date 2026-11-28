@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tabular Q tuning sweep (benchmark/PROTOCOL.md): 6 configurations x 2M steps, at most 4 processes at once
 # (each ~0.5 GB RAM; keeps >= 4 GB free on the 15 GB development laptop). Run inside the ubuntu distrobox from the
-# repository root. Logs: runs/benchmark/logs/tabq_tune_*.log
+# project folder. Logs: runs/benchmark/logs/tabq_tune_*.log
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1

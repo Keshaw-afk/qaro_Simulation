@@ -1,4 +1,4 @@
-"""Overhead camera vs ground truth over several random layouts. Run from repo root."""
+"""Overhead camera vs ground truth over several random layouts. Run from swarm_navigation/."""
 import math, os, pathlib, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import cv2

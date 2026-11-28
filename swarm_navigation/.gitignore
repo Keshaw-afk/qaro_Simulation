@@ -1,0 +1,15 @@
+# swarm_navigation ignores (paths are relative to this folder; repository-wide ones are in ../.gitignore)
+# generated worlds (regenerate with tools/gen_world.py); keep milestone worlds explicitly if needed
+worlds/*_rt.sdf
+# training artifacts
+runs/
+checkpoints/*.zip
+*.log
+!docs/**/*.log
+rl/pool_*.npz
+# ...except the two pools the published results use: pool_train.npz was built with an older generator and can NOT be
+# regenerated identically (benchmark/LOGBOOK.md); never delete or rebuild it
+!rl/pool_train.npz
+!rl/pool_eval.npz
+# runs/ stays ignored, but the benchmark's final models and logs are force-added (git add -f), see benchmark/RESULTS.md
+colab_extra/
