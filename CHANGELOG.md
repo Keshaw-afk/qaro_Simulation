@@ -1,8 +1,13 @@
 # Changelog
 
-Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`.
+Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-benchmark-reproducibility`.
 
 ## Unreleased
+
+## v1.1-benchmark-reproducibility: Benchmark and Reproducibility
+Adds a pre-registered benchmark of PPO against other controllers, designed crossing layouts, demos for every controller, and
+everything needed to reproduce the published numbers on another machine. The navigation policy (`weights/final_policy.npz`)
+and the safety layer are unchanged from v1.0, so all v1.0 results still hold.
 - Workflow: every change now reaches `main` through a pull request (`CONTRIBUTING.md` step 7, `AGENTS.md`); the merged
   `benchmark-policies` branch is deleted, the benchmark stays frozen as tag `benchmark-v1`.
 - Portability for other people's machines and agents: `docs/SETUP.md` section 0 (route per OS: Ubuntu, other Linux via
