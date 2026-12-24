@@ -110,6 +110,7 @@ def mission(seed, method):
         if SLAM:
             import slam
             loc = slam.Localizer(sc.starts, seed)
+            odo = np.array([sim.odom(r)[:3] for r in G.NAMES])
         if RECORD:
             rec = Recorder(sim, S.ROOT / "runs/search_rescue" / f"{method}_{seed}{'_slam' if SLAM else ''}.avi")
         if LIVE:
@@ -117,9 +118,13 @@ def mission(seed, method):
         cam = [first[i] for i in range(n)]
         last = np.array([c[:2] for c in cam])
         cause, found_t, hidden, err = [None] * n, [None] * len(sc.victims), 0, []
+        t, clock0 = 0.0, sim.sim_time()
         floor, cover, wall0 = sim2d.reachable_floor(sc), [], time.time()
         for k in range(int(T_MAX / DT) + 1):
-            t = k * DT
+            now = sim.sim_time() - clock0 if LIVE else k * DT       # live: the world keeps moving while the team thinks
+            dt, t = max(now - t, 0.02) if k and LIVE else DT, now
+            if t > T_MAX:
+                break
             gt = np.array([sim.pose(r)[:3] for r in G.NAMES])
             for i in range(n):
                 if cause[i] is None:
@@ -143,9 +148,13 @@ def mission(seed, method):
                 hidden += n - sum(fresh)
                 cam = [seen.get(i, cam[i]) for i in range(n)]
                 xy = np.array([c[:2] for c in cam])
-                vel, last = (xy - last) / DT, xy
-            else:
-                cam, fresh = [tuple(p) for p in loc.step(k, od[:, 0], od[:, 1], scans, b.map, active)], None
+                vel, last = (xy - last) / dt, xy
+            else:   # wheel odometry: how far each robot thinks it moved since the last step
+                o = np.array([sim.odom(r)[:3] for r in G.NAMES])
+                d, dyaw = o[:, :2] - odo[:, :2], (o[:, 2] - odo[:, 2] + math.pi) % (2 * math.pi) - math.pi
+                mid, odo = odo[:, 2] + dyaw / 2, o
+                moved = d[:, 0] * np.cos(mid) + d[:, 1] * np.sin(mid)
+                cam, fresh = [tuple(p) for p in loc.step(k, moved / DT, dyaw / DT, scans, b.map, active)], None
                 yaw = np.array([c[2] for c in cam])
                 vel = np.stack([od[:, 0] * np.cos(yaw), od[:, 0] * np.sin(yaw)], -1)
             err.append([math.dist(c[:2], g[:2]) for c, g, a in zip(cam, gt, active) if a])
@@ -178,7 +187,10 @@ def mission(seed, method):
                 "pose_err_max_cm": round(100 * float(e.max()), 2), "wall_s": round(time.time() - wall0, 1)}
     finally:
         if gui is not None:
-            gui.terminate()
+            try:
+                os.killpg(gui.pid, 15)   # the launcher and the window it opened
+            except ProcessLookupError:
+                pass
         try:
             os.killpg(proc.pid, 9)      # only this run's simulator
         except ProcessLookupError:

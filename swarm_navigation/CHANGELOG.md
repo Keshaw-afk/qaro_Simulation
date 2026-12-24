@@ -3,6 +3,10 @@
 Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-goal-navigation-mk1`.
 
 ## Unreleased
+- `search_rescue/`: four robots explore an unknown big arena, build one lidar map and find six hidden victims, in 2D and Gazebo.
+  RSA, HBA and SSA choose who searches where, against greedy, nearest-spot and random search. Every mission found all victims;
+  greedy was fastest in 2D (39.1 s, HBA 41.9 s), HBA in Gazebo (37.1 s, 10 arenas). SLAM option without the overhead camera (4-5 cm mean
+  error). Results: `search_rescue/RESULTS.md`. Existing code is unchanged.
 - `benchmark/metaheuristics/`: the rule controller's settings tuned with the Reptile Search, Honey Badger and Squirrel Search
   algorithms against random search and the existing grid search. 2D test success 93.0-95.0% (before 84.0%), Gazebo 76/80 robots (before
   63/80 on the same machine). Results: `benchmark/metaheuristics/RESULTS.md`. Existing controllers and results are unchanged.
