@@ -3,6 +3,9 @@
 Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-goal-navigation-mk1`.
 
 ## Unreleased
+- `benchmark/metaheuristics/`: the rule controller's settings tuned with the Reptile Search, Honey Badger and Squirrel Search
+  algorithms against random search and the existing grid search. 2D test success 93.0-95.0% (before 84.0%), Gazebo 76/80 robots (before
+  63/80 on the same machine). Results: `benchmark/metaheuristics/RESULTS.md`. Existing controllers and results are unchanged.
 - Moved into `swarm_navigation/` when the repository became a home for several projects (root `README.md` lists them).
   Run commands from this folder; repository-wide rules are in `../AGENTS.md` and `../CONTRIBUTING.md`; new release tags
   start with `swarm-`. No code behaviour changed.
