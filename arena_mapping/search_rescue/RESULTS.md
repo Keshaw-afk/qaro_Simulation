@@ -117,6 +117,14 @@ forward with wheel odometry instead of waiting for the camera.
   55 s (was 61 s). Runs in real time differ that much from one to the next, so single-arena times mean little.
 - After the scored missions only the nodes' shutdown changed (so that the stop command is always sent). Wheel odometry errors were added in both ROS 2 rows, not in the stepped row.
 
+## After the move to `arena_mapping/`
+All results above except the random starts were produced while the code was in `swarm_navigation/`. Rerun from this folder:
+
+- 2D: one arena per method (7 missions), identical to the committed results. Stepped Gazebo, HBA, arena 6000: 48.6 s, as before.
+- ROS 2, HBA, arena 6000, all six found and no collisions every time. SLAM 53.0 s (scored: 49.1 s), SLAM with random starts 55.8 s.
+- ROS 2 with the camera varies a lot on the same arena, so old and new code were compared. Same disk, mixed order, four runs each: new 44.9 s (39.8-53.7), old 45.7 s (37.9-57.7).
+  Earlier runs, with the old code on a faster disk: new 60.5, 39.1, 47.6, 41.5 s, old 37.1, 38.3, 39.5 s. No sign that the move changed anything; the full tests were not repeated.
+
 ## Limits
 - Gazebo is 10 arenas with one run per method: wide intervals, one unusual arena can move a mean by seconds.
 - "Found" means within 1 m with a clear line of sight, scored from ground truth. The robots have no victim sensor.
