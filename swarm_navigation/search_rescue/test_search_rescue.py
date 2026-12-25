@@ -69,6 +69,25 @@ for k in P.NAMES:   # a robot that cannot reach anything stays
 # the brain is never told where victims are
 assert "victim" not in inspect.signature(B.Brain.step).parameters and "victims" not in inspect.getsource(B.Brain)
 
+# four separate drivers (the ROS 2 version: each knows its path, the map and its own scan) command exactly what the single program does
+alone, same = [B.Brain("nearest") for _ in range(4)], []
+
+
+class Split(B.Brain):
+    def drive(self, poses, scans, vels, odom, active):
+        cmd = super().drive(poses, scans, vels, odom, active)
+        for i, d in enumerate(alone):
+            if active[i] and hasattr(self, "_clear"):
+                d.paths[i], d.targets[i], d._clear = self.paths[i], self.targets[i], self._clear
+                same.append(d.drive(poses, {i: scans[i]}, vels, odom, np.arange(4) == i)[i] == cmd[i])
+        return cmd
+
+
+original, B.Brain = B.Brain, Split
+sim2d.run(7001, "greedy", 0)
+B.Brain = original
+assert len(same) > 500 and all(same), f"{same.count(False)} of {len(same)} commands differ"
+
 # a whole mission: deterministic, finds everybody
 r = [sim2d.run(7000, "ssa", 0) for _ in range(2)]
 for x in r:

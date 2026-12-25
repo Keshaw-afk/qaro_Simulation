@@ -49,8 +49,8 @@ def victim_marker(k, x, y):
     return f'\n  <model name="victim_{k}"><static>true</static><pose>{x} {y} 0 0 0 {0.7 * k}</pose><link name="l">{body}{legs}</link></model>'
 
 
-def world(sc):
-    sdf = gen_world.world_sdf(sc, real_time=LIVE, demo_cam="se" if (LIVE or RECORD) else None)
+def world(sc, real_time=LIVE, demo=LIVE or RECORD):
+    sdf = gen_world.world_sdf(sc, real_time=real_time, demo_cam="se" if demo else None)
     extra = "".join(victim_marker(k, *v) for k, v in enumerate(sc.victims))
     head, tail = sdf.rsplit("</world>", 1)
     return head + extra + "\n</world>" + tail

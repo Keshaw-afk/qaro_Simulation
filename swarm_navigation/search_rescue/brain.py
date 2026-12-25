@@ -239,9 +239,20 @@ class Brain:
             for i in range(n):
                 if active[i] and (fresh is None or fresh[i]):
                     self.map.update(poses[i], scans[i], np.delete(xy, i, 0))
+        self.decide(t, poses, active)
+        return self.drive(poses, scans, vels, odom, active)
+
+    def decide(self, t, poses, active):
+        """Make a new team plan if one is due; True if it did."""
         self.k += 1
-        if self._need_plan(t, poses, active):
+        due = self._need_plan(t, poses, active)
+        if due:
             self.plan(t, poses, active)
+        return due
+
+    def drive(self, poses, scans, vels, odom, active):
+        """Motion commands along the current paths. The ROS 2 driver nodes call this with only their own robot active."""
+        n, xy = S.N_ROBOTS, np.array([p[:2] for p in poses], float)
         cmd = np.full(n, -1)
         run = [i for i in range(n) if active[i] and self.targets[i] is not None]
         if run:
