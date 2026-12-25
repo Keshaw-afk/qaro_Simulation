@@ -8,7 +8,8 @@ its commands, rules and definition of done: read the one of the project you work
 2. **Projects stay independent.** Never import code from another project's folder. To reuse something, copy it into your
    project and say where it came from (commit message and the project's docs).
 3. **Every change reaches `main` through a pull request** from its own branch (`CONTRIBUTING.md`); never push to `main`
-   directly, never force-push or rewrite history unless the owner asks. Push branches only when the owner asks for the change.
+   directly (only the owner may, for small changes to the repository-wide files), never force-push or rewrite history unless
+   the owner asks. Push branches only when the owner asks for the change.
 4. **Small commits, imperative message**, body explains why. Prefix pull request titles with the project, e.g. `[swarm_navigation] ...`.
 5. **Release tags start with the project's prefix**: `swarm-` for `swarm_navigation`, the folder name for new projects
    (e.g. `arena_mapping-v0.1`). Tags made before the split (`v0.1-one-robot` ... `v1.1-goal-navigation-mk1`, `benchmark-v1`)
