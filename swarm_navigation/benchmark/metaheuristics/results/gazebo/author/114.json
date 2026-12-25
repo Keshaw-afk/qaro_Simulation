@@ -1,0 +1,1 @@
+{"seed": 114, "status": ["success", "success", "success", "success"], "time": [10.600000000000001, 8.700000000000001, 6.7, 9.3], "steps": 106, "attempt": 1, "params": {"horizon": 0.7, "margin": 0.02, "w_clear": 2.0, "w_head": 0.1, "w_prog": 2.0, "w_speed": 0.2, "steps": 8}}
