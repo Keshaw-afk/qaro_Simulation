@@ -7,6 +7,7 @@ The repository holds independent projects, each in its own folder with its own R
 | Folder | What it is | State |
 |---|---|---|
 | [`swarm_navigation/`](swarm_navigation/README.md) | Four robots reach their own goals in a random-obstacle arena with one shared reinforcement-learning policy and a rule-based robot-robot safety layer; benchmark against other controllers. | Released: `v1.1-goal-navigation-mk1` (about 91% success in Gazebo) |
+| [`arena_mapping/`](arena_mapping/README.md) | Four robots explore an unknown arena, build one shared lidar map and find hidden victims; RSA, HBA and SSA against simple rules for choosing who searches where; SLAM option; ROS 2 version. | In development: all victims found in every scored simulated mission, not tried on real robots |
 
 ## Working in this repository
 - Run a project's commands from inside its folder (e.g. `cd swarm_navigation && make test`).

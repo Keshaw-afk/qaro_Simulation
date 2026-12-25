@@ -1,0 +1,302 @@
+{
+ "2d": {
+  "arenas": 100,
+  "methods": {
+   "nearest": {
+    "missions": 100,
+    "time_s": [
+     42.31,
+     36.93,
+     48.45
+    ],
+    "all_found": 100,
+    "per_victim_s": 17.6,
+    "searched_20s": 0.755,
+    "collided_robots": 1,
+    "robots": 400,
+    "travel_m": 32.6,
+    "choose_ms": 3.8
+   },
+   "nearest_coord": {
+    "missions": 100,
+    "time_s": [
+     36.82,
+     33.21,
+     40.88
+    ],
+    "all_found": 100,
+    "per_victim_s": 16.6,
+    "searched_20s": 0.766,
+    "collided_robots": 0,
+    "robots": 400,
+    "travel_m": 27.3,
+    "choose_ms": 4.0
+   },
+   "greedy": {
+    "missions": 100,
+    "time_s": [
+     31.33,
+     28.81,
+     34.14
+    ],
+    "all_found": 100,
+    "per_victim_s": 15.1,
+    "searched_20s": 0.788,
+    "collided_robots": 0,
+    "robots": 400,
+    "travel_m": 24.5,
+    "choose_ms": 140.1
+   },
+   "random": {
+    "missions": 300,
+    "time_s": [
+     43.72,
+     41.71,
+     45.8
+    ],
+    "all_found": 300,
+    "per_victim_s": 19.4,
+    "searched_20s": 0.721,
+    "collided_robots": 0,
+    "robots": 1200,
+    "travel_m": 34.1,
+    "choose_ms": 70.7
+   },
+   "rsa": {
+    "missions": 300,
+    "time_s": [
+     43.76,
+     41.76,
+     45.74
+    ],
+    "all_found": 300,
+    "per_victim_s": 20.4,
+    "searched_20s": 0.701,
+    "collided_robots": 1,
+    "robots": 1200,
+    "travel_m": 34.1,
+    "choose_ms": 73.0
+   },
+   "hba": {
+    "missions": 300,
+    "time_s": [
+     34.26,
+     32.48,
+     36.04
+    ],
+    "all_found": 300,
+    "per_victim_s": 16.6,
+    "searched_20s": 0.769,
+    "collided_robots": 0,
+    "robots": 1200,
+    "travel_m": 26.8,
+    "choose_ms": 104.6
+   },
+   "ssa": {
+    "missions": 300,
+    "time_s": [
+     37.62,
+     35.57,
+     39.65
+    ],
+    "all_found": 300,
+    "per_victim_s": 17.8,
+    "searched_20s": 0.742,
+    "collided_robots": 0,
+    "robots": 1200,
+    "travel_m": 29.3,
+    "choose_ms": 74.7
+   }
+  },
+  "paired_time_difference_s": {
+   "rsa - nearest_coord": [
+    6.95,
+    3.0,
+    10.5
+   ],
+   "rsa - greedy": [
+    12.44,
+    9.41,
+    15.23
+   ],
+   "rsa - random": [
+    0.04,
+    -2.41,
+    2.44
+   ],
+   "hba - nearest_coord": [
+    -2.56,
+    -6.33,
+    0.91
+   ],
+   "hba - greedy": [
+    2.93,
+    0.07,
+    5.4
+   ],
+   "hba - random": [
+    -9.46,
+    -11.44,
+    -7.45
+   ],
+   "ssa - nearest_coord": [
+    0.81,
+    -3.2,
+    4.44
+   ],
+   "ssa - greedy": [
+    6.29,
+    3.29,
+    8.93
+   ],
+   "ssa - random": [
+    -6.1,
+    -8.8,
+    -3.6
+   ],
+   "greedy - nearest_coord": [
+    -5.49,
+    -9.39,
+    -1.8
+   ],
+   "nearest_coord - nearest": [
+    -5.49,
+    -10.31,
+    -1.13
+   ]
+  },
+  "random_minus_corner_s": {
+   "nearest": [
+    -8.72,
+    -14.94,
+    -2.23
+   ],
+   "nearest_coord": [
+    -6.2,
+    -10.25,
+    -1.69
+   ],
+   "greedy": [
+    -7.76,
+    -10.4,
+    -4.84
+   ],
+   "random": [
+    -7.74,
+    -10.18,
+    -5.17
+   ],
+   "rsa": [
+    -9.49,
+    -11.94,
+    -7.06
+   ],
+   "hba": [
+    -7.63,
+    -9.51,
+    -5.77
+   ],
+   "ssa": [
+    -6.77,
+    -9.14,
+    -4.5
+   ]
+  }
+ },
+ "gazebo": {
+  "arenas": 10,
+  "methods": {
+   "greedy": {
+    "missions": 10,
+    "time_s": [
+     38.95,
+     31.92,
+     46.24
+    ],
+    "all_found": 10,
+    "per_victim_s": 16.5,
+    "searched_20s": 0.804,
+    "collided_robots": 0,
+    "robots": 40
+   },
+   "rsa": {
+    "missions": 10,
+    "time_s": [
+     40.12,
+     29.17,
+     52.42
+    ],
+    "all_found": 10,
+    "per_victim_s": 21.1,
+    "searched_20s": 0.68,
+    "collided_robots": 0,
+    "robots": 40
+   },
+   "hba": {
+    "missions": 10,
+    "time_s": [
+     38.7,
+     28.4,
+     48.94
+    ],
+    "all_found": 10,
+    "per_victim_s": 17.7,
+    "searched_20s": 0.748,
+    "collided_robots": 0,
+    "robots": 40
+   },
+   "ssa": {
+    "missions": 10,
+    "time_s": [
+     35.46,
+     27.31,
+     43.6
+    ],
+    "all_found": 10,
+    "per_victim_s": 16.5,
+    "searched_20s": 0.753,
+    "collided_robots": 0,
+    "robots": 40
+   }
+  },
+  "paired_time_difference_s": {
+   "rsa - greedy": [
+    1.17,
+    -11.44,
+    14.28
+   ],
+   "hba - greedy": [
+    -0.25,
+    -11.15,
+    10.6
+   ],
+   "ssa - greedy": [
+    -3.49,
+    -15.71,
+    7.21
+   ]
+  },
+  "random_minus_corner_s": {
+   "greedy": [
+    -8.29,
+    -18.83,
+    2.35
+   ],
+   "rsa": [
+    -8.2,
+    -22.78,
+    5.09
+   ],
+   "hba": [
+    1.61,
+    -8.29,
+    12.75
+   ],
+   "ssa": [
+    -8.99,
+    -17.98,
+    0.98
+   ]
+  }
+ }
+}

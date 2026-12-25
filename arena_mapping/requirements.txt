@@ -1,0 +1,6 @@
+# Versions used during development: numpy 1.26.4, scipy 1.11.4, OpenCV 4.6.0.
+numpy>=1.26,<2
+scipy
+pyyaml
+opencv-contrib-python<4.7      # Gazebo camera and map drawing; the AprilTag functions used here changed in 4.7
+# matplotlib                   # only to redraw the figures (search_rescue/report.py)

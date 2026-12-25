@@ -1,0 +1,15 @@
+# Simulator <-> ROS 2 topics. The true positions (/world/arena/pose/info) are deliberately not bridged: only the referee reads them.
+- {gz_topic_name: /clock, ros_topic_name: /clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
+- {gz_topic_name: /overhead/image, ros_topic_name: /overhead/image, ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+- {gz_topic_name: /r1/scan, ros_topic_name: /r1/scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
+- {gz_topic_name: /r1/odom, ros_topic_name: /r1/odom_sim, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {gz_topic_name: /r1/cmd_vel, ros_topic_name: /r1/cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}
+- {gz_topic_name: /r2/scan, ros_topic_name: /r2/scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
+- {gz_topic_name: /r2/odom, ros_topic_name: /r2/odom_sim, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {gz_topic_name: /r2/cmd_vel, ros_topic_name: /r2/cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}
+- {gz_topic_name: /r3/scan, ros_topic_name: /r3/scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
+- {gz_topic_name: /r3/odom, ros_topic_name: /r3/odom_sim, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {gz_topic_name: /r3/cmd_vel, ros_topic_name: /r3/cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}
+- {gz_topic_name: /r4/scan, ros_topic_name: /r4/scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
+- {gz_topic_name: /r4/odom, ros_topic_name: /r4/odom_sim, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {gz_topic_name: /r4/cmd_vel, ros_topic_name: /r4/cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}

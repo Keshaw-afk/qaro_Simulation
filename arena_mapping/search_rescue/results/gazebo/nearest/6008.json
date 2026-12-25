@@ -1,0 +1,1 @@
+{"seed": 6008, "method": "nearest", "time": 21.8, "all_found": true, "found_t": [18.2, 9.2, 21.8, 10.5, 16.8, 12.8], "cause": [null, null, null, null], "cover_5s": [0.0, 0.0923, 0.1668, 0.2661, 0.4204], "decisions": 9, "stuck": 0, "end_t": 21.8, "hidden_tag_share": 0.0594, "pose_err_mean_cm": 1.16, "pose_err_max_cm": 31.48, "wall_s": 67.5, "attempt": 1}

@@ -23,3 +23,4 @@ its commands, rules and definition of done: read the one of the project you work
 
 ## Projects
 - `swarm_navigation/`: read `swarm_navigation/AGENTS.md`.
+- `arena_mapping/`: read `arena_mapping/AGENTS.md`.
