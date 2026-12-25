@@ -7,7 +7,8 @@ commands and definition of done. This file is the short procedure.
    `make check-env` inside `swarm_navigation/`).
 2. **Branch** off an up-to-date `main` (`git switch main && git pull && git switch -c <topic>`), make a focused change in one
    project. Keep the style of the surrounding code: module docstring (purpose + usage), named and commented constants, small
-   functions with one-line docstrings.
+   functions with one-line docstrings. Work on a new topic, rather than on an existing project's system, goes in a new project
+   folder agreed with the owner first (`AGENTS.md` rule 8).
 3. **Test**: the project's fast tests (`make test` inside the project folder). Add a test next to the existing ones for new logic.
 4. **Check behaviour** as the project's `AGENTS.md` "Definition of done" says. Quote counts (e.g. "73/80 robots"), not only
    percentages, and say what you did not check.

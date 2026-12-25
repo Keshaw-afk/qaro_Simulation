@@ -16,6 +16,9 @@ its commands, rules and definition of done: read the one of the project you work
 6. **Report results honestly**: quote counts, say what was not checked, do not round up.
 7. **Keep documentation current** with every change: the project's README/docs/changelog, and this file or `README.md` when
    something repository-wide changes (a new project, a new rule).
+8. **A new topic gets its own project.** Work that builds on a project's existing system (tuning it, testing it, new results
+   for its question) goes in that project. A new question or topic goes in a new project folder at the repository root, agreed
+   with the owner before the work starts; it copies what it borrows (rule 2).
 
 ## Projects
 - `swarm_navigation/`: read `swarm_navigation/AGENTS.md`.
