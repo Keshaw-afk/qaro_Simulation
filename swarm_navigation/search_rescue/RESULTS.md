@@ -69,16 +69,41 @@ Missions succeed even with poor positions because driving uses the live lidar an
 sent to a reported victim would be off by the position error, which is what SLAM improves. There is no loop closure, and missions are
 short (about 40 s), so drift over longer missions is untested.
 
+## ROS 2 version
+`ros2/` runs the same map, planners, controller and SLAM matching as ROS 2 Jazzy nodes: one coordinator, one driver per robot, a camera or SLAM localizer
+(node list and use: `ros2/README.md`). The simulator does not wait for the software. HBA, arenas 6000-6009, one run each; the code was committed first.
+
+| HBA, 10 arenas | All found | Time | Mean position error | Worst | Robots that hit something |
+|---|---|---|---|---|---|
+| Stepped, camera (table above) | 10 | 37.1 [32.2, 42.0] s | 0.4 cm | 23.1 cm | 0 / 40 |
+| ROS 2, camera | 10 | 38.7 [32.0, 45.8] s | 0.5 cm | 6.0 cm | 0 / 40 |
+| ROS 2, SLAM | 10 | 42.9 [36.8, 49.2] s | 5.0 cm | 19.0 cm | 0 / 40 |
+
+ROS 2 minus stepped, camera: +1.6 s [-5.3, 8.9], no clear difference. SLAM minus camera, both ROS 2: +4.2 s [0.2, 8.3]. On arena 6000 the ROS 2 camera mission took
+38 s. Drivers kept 10 commands per second in every mission: they follow the last path while a new plan is computed (about 0.1 s), and positions are carried
+forward with wheel odometry instead of waiting for the camera.
+
+![RViz during a ROS 2 mission](figures/ros2_rviz.png)
+*Development arena 5003 in RViz: pale = mapped, pink = searched, black = obstacles, lines = planned paths, dots = lidar, green = found victims.*
+
+- Checks: with the coordinator killed, all robots stopped after 3.0 s; with the localizer killed, after 11 s; a driver ended with Ctrl-C stops its robot at once, and the other
+  three finished that mission. All seven methods completed at least one development mission. Four separate drivers give exactly the commands of the single program (fast test).
+- "Real time" is approximate: with everything on one laptop the simulator ran at 0.81-0.95 of real time (about 0.7 with the RViz and Gazebo windows open), which gives
+  the software slightly more time than real robots would.
+- The laptop slept during two SLAM missions (6004, 6007). Simulator and nodes froze together and both finished normally; they are counted. Repeats took 53 s (was 37 s) and
+  55 s (was 61 s). Runs in real time differ that much from one to the next, so single-arena times mean little.
+- After the scored missions only the nodes' shutdown changed (so that the stop command is always sent). Wheel odometry errors were added in both ROS 2 rows, not in the stepped row.
+
 ## Limits
 - Gazebo is 10 arenas with one run per method: wide intervals, one unusual arena can move a mean by seconds.
 - "Found" means within 1 m with a clear line of sight, scored from ground truth. The robots have no victim sensor.
 - The robots know the arena's size and where they entered. Outside the SLAM section, the overhead camera gives them their positions.
 - One arena size, one team size, six victims. The simulator waits for each decision, so decision time (about 0.06-0.1 s for the scored methods in 2D) costs nothing here.
-- In live mode (`SR_LIVE=1`) the world does not wait: one HBA mission on arena 6000 took 61 s live against 39 s stepped (single run, with another simulator
-  running). Camera processing and planning delay the commands, and real robots would face the same; speed this up before using it on hardware.
+- In live mode of `gazebo_run.py` (`SR_LIVE=1`) the world does not wait: one HBA mission on arena 6000 took 61 s live, against 49 s (scored) and 39 s (while
+  recording a video) stepped. Camera processing and planning delay the commands there. The ROS 2 version above avoids this.
 - Distance scale D = 3 m was the best compromise on development arenas; greedy alone did better with 6 m, so greedy may be understated.
 - The overhead camera sometimes loses a robot behind an obstacle (up to 19% of robot-frames in one Gazebo mission); its last seen position is then used, up to 34 cm off.
-- Gazebo is driven through its own messaging (`tools/gzsim.py`), not through ROS 2 nodes. Nothing was tested on real robots.
+- The method comparison drives Gazebo through its own messaging (`tools/gzsim.py`); only the ROS 2 section uses ROS 2 nodes. Nothing was tested on real robots.
 
 Run notes: all 80 Gazebo missions started on the first attempt. An early version of the nearest rules was two to three times slower because it
 kept visiting scraps of floor; it was strengthened on development arenas before the protocol was fixed. `slam.py`, `gazebo_run.py`'s SLAM option
@@ -96,5 +121,7 @@ SR_POSE=slam bash search_rescue/gz_batch.sh 4 ssa 6000 6010
 .venv/bin/python search_rescue/report.py                             # tables and graphs (matplotlib)
 SR_LIVE=1 bash search_rescue/gz.sh hba 6000 6001                     # watch one live, with the map window
 SR_RECORD=1 bash search_rescue/gz.sh hba 6000 6001                   # video in runs/search_rescue/
+bash search_rescue/ros2/run.sh hba 6000 6010                         # ROS 2 version, about 10 min; pose:=slam for SLAM
+bash search_rescue/ros2/run.sh hba 6000 6001 rviz:=true gui:=true    # watch it
 ```
 `gz.sh` uses the Python environment `~/.venvs/qaro` (created with `--system-site-packages`, with gymnasium and stable-baselines3); set `SR_PY` for another one.

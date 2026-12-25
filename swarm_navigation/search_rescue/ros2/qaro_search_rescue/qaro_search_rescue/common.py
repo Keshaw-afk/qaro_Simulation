@@ -5,7 +5,9 @@ with odometry at the time asked for, so slow camera or matching work does not ma
 import math
 import os
 import pathlib
+import signal
 import sys
+import time
 
 for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(_k, "1")
@@ -18,8 +20,9 @@ import brain as B  # noqa: E402
 
 import rclpy  # noqa: E402
 from geometry_msgs.msg import TransformStamped  # noqa: E402
-from rclpy.executors import ExternalShutdownException  # noqa: E402
+from rclpy.executors import SingleThreadedExecutor  # noqa: E402
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data as SENSOR  # noqa: E402,F401
+from rclpy.signals import SignalHandlerOptions  # noqa: E402
 from rclpy.time import Time  # noqa: E402
 from tf2_ros import Buffer, TransformException, TransformListener  # noqa: E402
 
@@ -83,18 +86,18 @@ class Poses:
 
 
 def spin(make):
-    """Run one node until Ctrl-C or the launch file stops it."""
-    rclpy.init()
-    node = make()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass
-    except RuntimeError:               # Ctrl-C can also surface inside a message conversion
-        if rclpy.ok():
-            raise
-    finally:
-        if hasattr(node, "stop"):
-            node.stop()
-        node.destroy_node()
-        rclpy.try_shutdown()
+    """Run one node until Ctrl-C or the launch file stops it. ROS's own signal handling is off: it closes the connection first, and a driver
+    could then no longer tell its robot to stop."""
+    ending = []
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: ending.append(True))
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    node, ex = make(), SingleThreadedExecutor()
+    ex.add_node(node)
+    while not ending:
+        ex.spin_once(timeout_sec=0.2)
+    if hasattr(node, "stop"):
+        node.stop()
+        time.sleep(0.2)                # let the stop command leave
+    node.destroy_node()
+    rclpy.try_shutdown()

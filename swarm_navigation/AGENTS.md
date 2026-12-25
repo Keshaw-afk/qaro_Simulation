@@ -52,6 +52,7 @@ If `.venv` does not exist, only the second group is unavailable; do not install 
 | Record a demo video from an angled camera | prefix `SNR_DEMO=se` (or `sw`); e.g. layout 45: `SNR_DEMO=se SNR_FIRST=45 ... 46 0`; see `docs/DOCUMENTATION.md` 8.1 |
 | 2D evaluation (seconds) | `.venv/bin/python rl/eval2d.py weights/final_policy.npz 100` |
 | Train | `.venv/bin/python rl/train.py RUN 8e6` (about 2 h on the development machine; writes `runs/RUN/`) |
+| Search and rescue as ROS 2 nodes, in real time (WSL/Ubuntu) | `bash search_rescue/ros2/run.sh hba 6000 6001 rviz:=true` (see `search_rescue/ros2/README.md`) |
 Argument conventions: `eval_gazebo.py WEIGHTS N_END [N_VIDEO_END]` runs layouts `SNR_FIRST .. N_END-1`. Full variable list in its docstring.
 
 ## Benchmark and stress tests (`benchmark/`, tag `benchmark-v1`)

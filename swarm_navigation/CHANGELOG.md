@@ -3,6 +3,9 @@
 Milestones, newest first. Tags: `v0.1-one-robot`, `v0.2-four-robots`, `v0.3-rl-policy`, `v0.4-gui`, `v1.0-navigation-demo`, `v1.1-goal-navigation-mk1`.
 
 ## Unreleased
+- `search_rescue/ros2/`: the search-and-rescue team as ROS 2 nodes (coordinator, one driver per robot, camera or SLAM localizer, RViz view), running in
+  real time. HBA found all victims in 10 of 10 Gazebo missions with the camera (38.7 s; 37.1 s stepped) and 10 of 10 with SLAM (42.9 s). Not tried on real robots.
+  `brain.py` is split into `decide()` and `drive()`; 2D results are unchanged (4 missions rerun, identical).
 - `search_rescue/`: four robots explore an unknown big arena, build one lidar map and find six hidden victims, in 2D and Gazebo.
   RSA, HBA and SSA choose who searches where, against greedy, nearest-spot and random search. Every mission found all victims;
   greedy was fastest in 2D (39.1 s, HBA 41.9 s), HBA in Gazebo (37.1 s, 10 arenas). SLAM option without the overhead camera (4-5 cm mean

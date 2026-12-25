@@ -78,10 +78,7 @@ class Driver(Node):
         self.moving = v != 0 or w != 0
 
     def stop(self):
-        try:
-            self.send(0.0, 0.0)
-        except Exception:      # already shutting down
-            pass
+        self.send(0.0, 0.0)
 
 
 def main():
