@@ -1,1 +1,0 @@
-{"seed": 6006, "method": "random", "time": 39.2, "all_found": true, "found_t": [38.7, 39.2, 33.8, 31.0, 18.1, 33.9], "cause": [null, null, null, null], "cover_5s": [0.0, 0.1768, 0.2403, 0.3242, 0.4262, 0.5136, 0.6192, 0.7126], "decisions": 10, "stuck": 0, "end_t": 39.2, "hidden_tag_share": 0.0, "pose_err_mean_cm": 0.34, "pose_err_max_cm": 2.44, "wall_s": 134.1, "attempt": 1}

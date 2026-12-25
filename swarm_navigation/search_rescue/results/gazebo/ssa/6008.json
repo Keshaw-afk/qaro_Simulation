@@ -1,1 +1,0 @@
-{"seed": 6008, "method": "ssa", "time": 29.8, "all_found": true, "found_t": [15.8, 9.0, 29.8, 13.6, 18.8, 22.4], "cause": [null, null, null, null], "cover_5s": [0.0, 0.0918, 0.1686, 0.2866, 0.3833, 0.5254], "decisions": 7, "stuck": 0, "end_t": 29.8, "hidden_tag_share": 0.0, "pose_err_mean_cm": 0.44, "pose_err_max_cm": 2.46, "wall_s": 98.1, "attempt": 1}

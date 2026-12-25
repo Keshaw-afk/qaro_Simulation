@@ -27,8 +27,8 @@ check when you change something.
 | `tools/gzsim.py` | Lockstep Gazebo control and sensor reads over gz-transport. | ROS sourced |
 | `tools/vision.py` | AprilTag detection and image -> world coordinates. | OpenCV |
 | `tools/killsim.sh` | Stop all `gz sim` processes safely (see pitfalls). | |
-| `search_rescue/` | Multi-robot search and rescue: `brain.py` (map, planning, driving) is shared by the 2D simulator, `gazebo_run.py` and the ROS 2 nodes in `ros2/`. Run `search_rescue/test_search_rescue.py` after changing it. | |
-| `tests/` | `test_layout.py` (generator guarantees), `test_obs_parity.py` (training and deployment observations/actions identical). | |
+| `benchmark/metaheuristics/` | Rule controller tuned with RSA, HBA and SSA: `optimizers.py` (the algorithms), `search.py` (runs the tuning), `fast_eval.py` (2D scoring), `gazebo_check.py`, `report.py` (tables, graphs). Write-up in `RESULTS.md`. | matplotlib for `report.py` only |
+| `tests/` | `test_layout.py` (generator guarantees), `test_metaheuristics.py` (optimisers: budget, bounds, determinism, convergence), `test_obs_parity.py` (training and deployment observations/actions identical). | |
 
 ## Data flow in a Gazebo evaluation (`rl/eval_gazebo.py: run_layout`)
 1. `layout.generate_layout(seed)` -> `gen_world.world_sdf` -> write SDF -> start `gz sim -s --headless-rendering`.

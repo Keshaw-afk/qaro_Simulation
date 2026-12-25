@@ -1,11 +1,11 @@
 """Fast tests of the optimisers (numpy only): evaluation budget, bounds, determinism, shared start, convergence.
-    python benchmark/metaheuristics/test_metaheuristics.py"""
+    python tests/test_metaheuristics.py"""
 import pathlib
 import sys
 
 import numpy as np
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "benchmark/metaheuristics"))
 from optimizers import METHODS
 
 DIM = 5

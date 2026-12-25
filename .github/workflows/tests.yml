@@ -3,7 +3,7 @@
 name: tests
 on: [push, pull_request]
 jobs:
-  fast-tests:  # swarm_navigation: layout generator, safety layer, robot looks
+  fast-tests:  # swarm_navigation: layout generator, safety layer, robot looks, optimisers
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -14,3 +14,4 @@ jobs:
       - run: python3 tests/test_layout.py
       - run: python3 tests/test_shield.py
       - run: python3 tests/test_robot_visuals.py
+      - run: python3 tests/test_metaheuristics.py

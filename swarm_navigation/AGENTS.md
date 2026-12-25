@@ -52,7 +52,6 @@ If `.venv` does not exist, only the second group is unavailable; do not install 
 | Record a demo video from an angled camera | prefix `SNR_DEMO=se` (or `sw`); e.g. layout 45: `SNR_DEMO=se SNR_FIRST=45 ... 46 0`; see `docs/DOCUMENTATION.md` 8.1 |
 | 2D evaluation (seconds) | `.venv/bin/python rl/eval2d.py weights/final_policy.npz 100` |
 | Train | `.venv/bin/python rl/train.py RUN 8e6` (about 2 h on the development machine; writes `runs/RUN/`) |
-| Search and rescue as ROS 2 nodes, in real time (WSL/Ubuntu) | `bash search_rescue/ros2/run.sh hba 6000 6001 rviz:=true` (see `search_rescue/ros2/README.md`) |
 Argument conventions: `eval_gazebo.py WEIGHTS N_END [N_VIDEO_END]` runs layouts `SNR_FIRST .. N_END-1`. Full variable list in its docstring.
 
 ## Benchmark and stress tests (`benchmark/`, tag `benchmark-v1`)
@@ -74,7 +73,7 @@ separate `GZ_PARTITION`s) -> `runs/demo/compare/final/{ppo,dqn,rule}_arenas.mp4`
 runs, so per-robot results can differ from the committed README by a robot or two.
 
 ## What success looks like
-- `make test` ends with `robot visual tests passed` (and `PARITY OK (observations + action table)` if `.venv` exists).
+- `make test` ends with `metaheuristics tests passed` (and `PARITY OK (observations + action table)` if `.venv` exists).
 - A Gazebo evaluation prints one line per layout, e.g. `seed   4: ['success', 'success', 'success', 'success']  (165 policy steps, 93s elapsed)`
   (one entry per robot r1-r4: `success`, `collision` or `timeout`), then `GAZEBO RESULT over N layouts x 4 robots: success 0.9..., collision ..., timeout ..., mean time-to-goal ...s, all-four-success ...`.
   With `weights/final_policy.npz` expect roughly 90% success, about 5% collisions and few timeouts on standard-arena layouts (20 layouts gave 91.2%; individual layouts vary a lot, so judge on 20+).
@@ -93,7 +92,7 @@ runs, so per-robot results can differ from the committed README by a robot or tw
 8. Gazebo runs are slow (about 1 minute per layout, 2-3 minutes in the big arena): run long jobs in the background and poll sparingly.
 
 ## Definition of done for a change
-1. `make test` passes (layout, safety layer, robot visuals; plus observation parity if `.venv` exists).
+1. `make test` passes (layout, safety layer, robot visuals, optimisers; plus observation parity if `.venv` exists).
 2. If behaviour of the policy path changed: `make eval-2d` (100 held-out layouts) before and after, and a Gazebo run on several
    layouts (`make eval-small FIRST=1 N=5`; for anything that could depend on scale also `make eval-big FIRST=51 N=3`).
 3. Docs updated (`docs/DOCUMENTATION.md` for behaviour, `docs/CODE_GUIDE.md` for structure, `CHANGELOG.md`), docstrings kept current.

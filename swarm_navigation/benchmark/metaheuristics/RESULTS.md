@@ -87,10 +87,10 @@ in Gazebo. The author's published Gazebo result was 64 of 80, on another machine
 
 ## Reproduce (from `swarm_navigation/`, Windows: `.venv\Scripts\python`)
 ```
-.venv/bin/python benchmark/metaheuristics/test_metaheuristics.py
+.venv/bin/python tests/test_metaheuristics.py
 .venv/bin/python benchmark/metaheuristics/search.py search 8      # about 1 h 45 min on 8 cores; move results/ away for a fresh run
 .venv/bin/python benchmark/metaheuristics/search.py validate 8    # 12 min
 .venv/bin/python benchmark/metaheuristics/search.py test 8        # 25 min
-.venv/bin/python benchmark/metaheuristics/report.py               # needs: pip install matplotlib
+.venv/bin/python benchmark/metaheuristics/report.py               # only to redraw the figures; needs: pip install matplotlib (not in requirements.txt)
 ```
 Gazebo: see the top of `gazebo_check.py`.

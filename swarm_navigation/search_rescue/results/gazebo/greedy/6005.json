@@ -1,1 +1,0 @@
-{"seed": 6005, "method": "greedy", "time": 38.9, "all_found": true, "found_t": [38.9, 14.8, 19.1, 9.5, 17.8, 21.2], "cause": [null, null, null, null], "cover_5s": [0.0, 0.1348, 0.2352, 0.3497, 0.4756, 0.6168, 0.7165, 0.821], "decisions": 10, "stuck": 0, "end_t": 38.9, "hidden_tag_share": 0.0, "pose_err_mean_cm": 0.41, "pose_err_max_cm": 2.08, "wall_s": 129.4, "attempt": 1}

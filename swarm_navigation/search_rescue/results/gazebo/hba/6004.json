@@ -1,1 +1,0 @@
-{"seed": 6004, "method": "hba", "time": 30.8, "all_found": true, "found_t": [25.5, 24.3, 21.8, 28.3, 14.4, 30.8], "cause": [null, null, null, null], "cover_5s": [0.0, 0.1505, 0.254, 0.3878, 0.5445, 0.6433, 0.7452], "decisions": 11, "stuck": 0, "end_t": 30.8, "hidden_tag_share": 0.0, "pose_err_mean_cm": 0.39, "pose_err_max_cm": 0.89, "wall_s": 108.8, "attempt": 1}
