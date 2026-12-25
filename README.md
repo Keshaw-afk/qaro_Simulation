@@ -10,6 +10,7 @@ The repository holds independent projects, each in its own folder with its own R
 
 ## Working in this repository
 - Run a project's commands from inside its folder (e.g. `cd swarm_navigation && make test`).
+- A new topic gets its own project folder, agreed with the owner first; work on an existing project's system stays in that project.
 - Projects do not import each other's code; anything a project borrows is copied into it, with a note of where it came from.
 - Workflow (branches, pull requests, tags) for everyone, humans and AI agents: [`CONTRIBUTING.md`](CONTRIBUTING.md); agent rules: [`AGENTS.md`](AGENTS.md).
 
