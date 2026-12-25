@@ -1,0 +1,1 @@
+{"seed": 6006, "method": "rsa", "time": 13.9, "all_found": true, "found_t": [13.9, 12.6, 9.7, 5.3, 5.3, 8.3], "cause": [null, null, null, null], "cover_5s": [0.0, 0.4234, 0.596], "decisions": 5, "stuck": 0, "end_t": 13.9, "hidden_tag_share": 0.0, "pose_err_mean_cm": 0.38, "pose_err_max_cm": 0.64, "wall_s": 52.3, "attempt": 1}
